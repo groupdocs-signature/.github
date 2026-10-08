@@ -1,7 +1,9 @@
 <h1 align="center">GroupDocs.Signature</h1>
 
+<h3 align="center">E-Signature API for 40+ Document and Image Formats</h3>
+
 <p align="center">
-  GroupDocs.Signature is an on-premise e-signature API to create, apply, search, verify, and remove digital and electronic signatures across 90+ document and image formats.
+  <strong>GroupDocs.Signature</strong> is an on-premise e-signature API that adds text, image, digital (certificate), barcode, QR code, stamp, form-field and metadata signatures to PDF, Word, Excel, PowerPoint, OpenDocument and image files, and searches, verifies, updates and removes the signatures a document already carries. SDKs for .NET, Java, Node.js and Python.
 </p>
 
 [![Product Page](https://img.shields.io/badge/Product%20Page-2865E0?style=for-the-badge&logo=appveyor&logoColor=white)](https://products.groupdocs.com/signature/)
@@ -14,22 +16,22 @@
 [![Temp License](https://img.shields.io/badge/Temp%20License-2865E0?style=for-the-badge&logo=rocket&logoColor=white)](https://purchase.groupdocs.com/temporary-license)
 
 ## Latest Signature News & Updates
-- Performance and memory optimizations for PDF and Office signing scenarios.
-- Enhanced barcode/QR detection, validation, and removal workflows.
-- Updated examples for image, text, metadata, and digital certificate signatures.
+* **NEW:** [GroupDocs.Signature for Python via .NET 26.10](https://pypi.org/project/groupdocs-signature-net/) on PyPI: engine 26.9 with the .NET 10 runtime embedded, Python 3.5 - 3.14 on Windows, Linux and macOS (Intel and Apple Silicon), and Python callbacks for previews, loggers, encryption and external signing. [Release notes](https://releases.groupdocs.com/signature/python-net/release-notes/).
+* Published [GroupDocs.Signature 26.9](https://www.nuget.org/packages/GroupDocs.Signature/) for .NET on NuGet: expired and not-yet-valid certificates are rejected by default, external resources are not loaded, and PDF signatures use SHA-256 and are verified cryptographically.
+* Released [GroupDocs.Signature.Mcp 26.9](https://www.nuget.org/packages/GroupDocs.Signature.Mcp): an MCP server that lets AI agents sign and verify documents **locally**. [Get started](https://docs.groupdocs.com/signature/mcp/).
 
 ## Supported Platforms & Repository Groups
 
 ### .NET E-Signature API (C#, ASP.NET, WinForms)
-Advanced API to sign, verify, search, and remove signatures in PDFs, Office documents, images, and more on .NET Framework and .NET Core.  
-- **GroupDocs.Signature-for-.NET**: Core API with digital, barcode/QR, image, text, stamp, metadata, and form-field signatures, plus ready-to-run samples.  
-  Repo & examples: https://github.com/groupdocs-signature/GroupDocs.Signature-for-.NET/tree/master/Examples
-- **MVC Demo**: ASP.NET MVC e-signature UI sample.  
-  Repo: https://github.com/groupdocs-signature/GroupDocs.Signature-for-.NET/tree/master/Demos/MVC
-- **Web Forms Demo**: ASP.NET Web Forms e-signature UI sample.  
-  Repo: https://github.com/groupdocs-signature/GroupDocs.Signature-for-.NET/tree/master/Demos/WebForms
+Sign, verify, search, update and remove signatures in PDF, Office, OpenDocument and image files on .NET Framework 4.6.2+ and .NET 6, 8 and 10.
+* **[GroupDocs.Signature-for-.NET](https://github.com/groupdocs-signature/GroupDocs.Signature-for-.NET/tree/master/Examples)**: Core API examples for every signature type.
+* **[MVC Demo](https://github.com/groupdocs-signature/GroupDocs.Signature-for-.NET/tree/master/Demos/MVC)** and **[Web Forms Demo](https://github.com/groupdocs-signature/GroupDocs.Signature-for-.NET/tree/master/Demos/WebForms)**: e-signature UI samples.
 
 ```csharp
+using GroupDocs.Signature;
+using GroupDocs.Signature.Domain;
+using GroupDocs.Signature.Options;
+
 using (var signature = new Signature("document.pdf"))
 {
     var options = new ImageSignOptions("signature.png")
@@ -39,18 +41,18 @@ using (var signature = new Signature("document.pdf"))
         Width = 200,
         Height = 80
     };
-    var result = signature.Sign("signed.pdf", options);
-    Console.WriteLine($"Signed with {result.Signatures.Count} signature(s)");
+    SignResult result = signature.Sign("signed.pdf", options);
+    Console.WriteLine($"Signed with {result.Succeeded.Count} signature(s)");
 }
 ```
 
 ### Java E-Signature API (Maven, Spring)
-Native Java library to apply and verify signatures (digital, barcode/QR, image, text, metadata) across popular formats.  
-Repository: https://github.com/groupdocs-signature/GroupDocs.Signature-for-Java
+Native Java library to apply and verify digital, barcode, QR code, image, text, stamp and metadata signatures.
+* **[GroupDocs.Signature-for-Java](https://github.com/groupdocs-signature/GroupDocs.Signature-for-Java)**: Java examples; the package `com.groupdocs:groupdocs-signature` comes from the [GroupDocs Maven repository](https://releases.groupdocs.com/java/repo/).
 
 ```java
 import com.groupdocs.signature.Signature;
-import com.groupdocs.signature.domain.signatures.SignResult;
+import com.groupdocs.signature.domain.SignResult;
 import com.groupdocs.signature.options.sign.ImageSignOptions;
 
 // Sign a PDF with an image signature
@@ -62,13 +64,34 @@ options.setWidth(200);
 options.setHeight(80);
 
 SignResult result = signature.sign("signed.pdf", options);
-System.out.println("Signed with " + result.getSignatures().size() + " signature(s)");
+System.out.println("Signed with " + result.getSucceeded().size() + " signature(s)");
+signature.dispose();
 ```
 
+### Node.js E-Signature API (Node.js via Java)
+Add e-signature flows to Node.js services and scripts with the Java engine.
+* **[GroupDocs.Signature-for-Node.js-via-Java](https://github.com/groupdocs-signature/GroupDocs.Signature-for-Node.js-via-Java)**: Node.js examples; install with `npm install @groupdocs/groupdocs.signature`.
 
-### Python via .NET
-Integrate signing, verification, and removal workflows into Python automation using the .NET engine.  
-Repository: https://github.com/groupdocs-signature/GroupDocs.Signature-for-Python-via-.NET  
+```javascript
+const groupdocs = require('@groupdocs/groupdocs.signature');
+
+// Sign a PDF with an image signature
+const signature = new groupdocs.Signature('document.pdf');
+const options = new groupdocs.ImageSignOptions('signature.png');
+options.setLeft(100);
+options.setTop(100);
+options.setWidth(200);
+options.setHeight(80);
+
+const result = signature.sign('signed.pdf', options);
+console.log(`Signed with ${result.getSucceeded().size()} signature(s)`);
+signature.dispose();
+```
+
+### Python E-Signature API (Python via .NET)
+A self-contained Python package with the .NET runtime embedded: `pip install groupdocs-signature-net`, Python 3.5 - 3.14.
+* **[GroupDocs.Signature-for-Python-via-.NET](https://github.com/groupdocs-signature/GroupDocs.Signature-for-Python-via-.NET)**: Runnable examples for every signature type and operation, with a Dockerfile.
+* [PyPI](https://pypi.org/project/groupdocs-signature-net/) | [Docs](https://docs.groupdocs.com/signature/python-net/) | [API Reference](https://reference.groupdocs.com/signature/python-net/) | [Release Notes](https://releases.groupdocs.com/signature/python-net/release-notes/)
 
 ```python
 from groupdocs.signature import Signature
@@ -81,50 +104,45 @@ with Signature("document.pdf") as signature:
     options.width = 200
     options.height = 80
     result = signature.sign("signed.pdf", options)
-    print(f"Signed with {len(result.signatures)} signature(s)")
+    print("Signed with %d signature(s)" % len(result.succeeded))
 ```
 
-### Node.js via Java
-Wrap the Java engine to add e-signature flows to Node.js services or scripts.  
-Repository: https://github.com/groupdocs-signature/GroupDocs.Signature-for-Node.js-via-Java
+### MCP Server for AI Agents (Claude, Cursor, Copilot)
+Let AI agents sign and verify documents through the GroupDocs engine, **locally over MCP**: no uploads, works in evaluation mode out of the box and with your existing license.
+* **[GroupDocs.Signature.Mcp](https://github.com/groupdocs-signature/GroupDocs.Signature.Mcp)**: The MCP server: sign with text, QR code, barcode or digital signatures, verify signatures, read QR codes and barcodes.
+* **[GroupDocs.Mcp.Installer](https://github.com/groupdocs/GroupDocs.Mcp.Installer)**: Cross-platform installer with per-client registration (Claude Desktop, Claude Code, VS Code, Cursor and more).
+* **[GroupDocs.Signature.Mcp.Tests](https://github.com/groupdocs-signature/GroupDocs.Signature.Mcp.Tests)**: Integration suite that verifies every published release.
 
-```javascript
-const groupdocs = require('@groupdocs/groupdocs.signature');
-
-async function run() {
-  const signature = new groupdocs.Signature('document.pdf');
-  const options = new groupdocs.ImageSignOptions('signature.png');
-  options.left = 100;
-  options.top = 100;
-  options.width = 200;
-  options.height = 80;
-  const result = await signature.sign('signed.pdf', options);
-  console.log(`Signed with ${result.signatures.length} signature(s)`);
-}
-
-run().catch(console.error);
+```bash
+# Install and run in one command (.NET 10), then ask your agent:
+dnx GroupDocs.Signature.Mcp --yes
 ```
 
+> "Sign contract.pdf with a QR code containing our order reference."
+> "For every PDF in my documents folder, check whether it is digitally signed and still valid."
+
+[MCP documentation](https://docs.groupdocs.com/signature/mcp/) | [NuGet](https://www.nuget.org/packages/GroupDocs.Signature.Mcp) | [Docker](https://github.com/orgs/groupdocs-signature/packages/container/package/signature-net-mcp) | [MCP Registry](https://registry.modelcontextprotocol.io/v0/servers?search=io.github.groupdocs-signature/groupdocs-signature-mcp)
 
 ## Business Use-Cases
-- E-sign PDFs, Word, Excel, PowerPoint, and images with legally binding digital certificates.
-- Customer onboarding and approvals with image/text signatures in web or desktop apps.
-- Compliance and audit trails: verify, validate, and timestamp signatures.
-- Batch signing, search, and removal of barcode/QR codes for logistics and labeling.
+- E-sign PDFs, Word, Excel, PowerPoint and images with digital certificates.
+- Customer onboarding and approvals with image and text signatures in web or desktop apps.
+- Compliance and audit trails: search for signatures and verify them.
+- Batch signing, search and removal of barcodes and QR codes for logistics and labeling.
 - Metadata signatures to track document versions and ownership.
 
 ## API Key Features & Benefits
-- 90+ formats: PDF, DOCX, XLSX, PPTX, images, HTML, ODT/ODS/ODP, TXT/RTF/CSV.
-- Signature types: digital (X.509/PKCS#7), image, text, barcode, QR, stamp, metadata, form-field.
-- Verify and validate signatures; search and remove existing signatures.
-- Certificate support: RSA/DSA/ECDSA, timestamps, and chain validation.
-- Positioning & appearance: fonts, colors, alignment, backgrounds, and sizing.
-- Security: password-protected documents, PDF/A compatibility, audit-friendly outputs.
+- 40+ formats: PDF, Word (DOC, DOCX, ODT and templates), Excel (XLS, XLSX, ODS and templates), PowerPoint (PPT, PPTX, ODP), and images (PNG, JPG, TIFF, BMP, GIF, SVG, WEBP, PSD and more).
+- Signature types: digital (X.509 certificates), image, text, barcode, QR code, stamp, metadata, form-field.
+- Search, verify, update and remove existing signatures.
+- Positioning and appearance: fonts, colors, alignment, margins, borders, backgrounds and transparency.
+- Document and signature previews; password-protected documents.
 
 ## Getting Started
-- .NET: `Install-Package GroupDocs.Signature` or `dotnet add package GroupDocs.Signature`
-- Java: Add the GroupDocs.Signature dependency from Maven Central.
-- Run sample projects from the repositories above to sign, verify, search, and remove signatures.
+- .NET: `dotnet add package GroupDocs.Signature`
+- Java: add `com.groupdocs:groupdocs-signature` from the GroupDocs repository, `https://releases.groupdocs.com/java/repo/`
+- Node.js: `npm install @groupdocs/groupdocs.signature`
+- Python: `pip install groupdocs-signature-net`
+- Run the sample projects from the repositories above to sign, verify, search and remove signatures.
 
 ## Technical Support & Resources
 - Documentation and tutorials: https://docs.groupdocs.com/signature/
@@ -132,4 +150,4 @@ run().catch(console.error);
 - Temporary license for full-feature evaluation: https://purchase.groupdocs.com/temporary-license
 
 ## Tags
-`groupdocs-signature` `digital-signature` `esignature-api` `sign-pdf` `sign-word` `sign-excel` `sign-images` `verify-signature` `remove-signature` `barcode-signature` `qr-code-signature` `metadata-signature` `form-field-signature` `esign-pdf` `esign-document` `signature-sdk` `electronic-signature` `pdf-esign` `sign-docx` `sign-xlsx` `signature-validation` `signature-verification` `audit-trail`
+`mcp` `mcp-server` `ai-agents` `python` `groupdocs-signature` `digital-signature` `esignature-api` `sign-pdf` `sign-word` `sign-excel` `sign-images` `verify-signature` `remove-signature` `barcode-signature` `qr-code-signature` `metadata-signature` `form-field-signature` `esign-pdf` `esign-document` `signature-sdk` `electronic-signature` `pdf-esign` `sign-docx` `sign-xlsx` `signature-validation` `signature-verification` `audit-trail`
