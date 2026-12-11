@@ -18,7 +18,7 @@
 ## Latest Signature News & Updates
 * **NEW:** [GroupDocs.Signature for Python via .NET 26.10](https://pypi.org/project/groupdocs-signature-net/) on PyPI: engine 26.9 with the .NET 10 runtime embedded, Python 3.5 - 3.14 on Windows, Linux and macOS (Intel and Apple Silicon), and Python callbacks for previews, loggers, encryption and external signing. [Release notes](https://releases.groupdocs.com/signature/python-net/release-notes/).
 * Published [GroupDocs.Signature 26.9](https://www.nuget.org/packages/GroupDocs.Signature/) for .NET on NuGet: expired and not-yet-valid certificates are rejected by default, external resources are not loaded, and PDF signatures use SHA-256 and are verified cryptographically.
-* Released [GroupDocs.Signature.Mcp 26.9](https://www.nuget.org/packages/GroupDocs.Signature.Mcp): an MCP server that lets AI agents sign and verify documents **locally**. [Get started](https://docs.groupdocs.com/signature/mcp/).
+* Released [GroupDocs.Signature.Mcp 26.9](https://www.nuget.org/packages/GroupDocs.Signature.Mcp): an MCP server that lets AI agents sign and verify documents **locally**. [Get started](https://products.groupdocs.com/signature/mcp/).
 
 ## Supported Platforms & Repository Groups
 
@@ -121,7 +121,7 @@ dnx GroupDocs.Signature.Mcp --yes
 > "Sign contract.pdf with a QR code containing our order reference."
 > "For every PDF in my documents folder, check whether it is digitally signed and still valid."
 
-[MCP documentation](https://docs.groupdocs.com/signature/mcp/) | [NuGet](https://www.nuget.org/packages/GroupDocs.Signature.Mcp) | [Docker](https://github.com/orgs/groupdocs-signature/packages/container/package/signature-net-mcp) | [MCP Registry](https://registry.modelcontextprotocol.io/v0/servers?search=io.github.groupdocs-signature/groupdocs-signature-mcp)
+[Product page](https://products.groupdocs.com/signature/mcp/) | [MCP documentation](https://docs.groupdocs.com/signature/mcp/) | [NuGet](https://www.nuget.org/packages/GroupDocs.Signature.Mcp) | [Docker](https://github.com/orgs/groupdocs-signature/packages/container/package/signature-net-mcp) | [MCP Registry](https://registry.modelcontextprotocol.io/v0/servers?search=io.github.groupdocs-signature/groupdocs-signature-mcp) | [All GroupDocs MCP servers](https://docs.groupdocs.com/total/mcp/servers/)
 
 ## Business Use-Cases
 - E-sign PDFs, Word, Excel, PowerPoint and images with digital certificates.
