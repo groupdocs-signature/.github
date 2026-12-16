@@ -17,10 +17,10 @@
 
 ## Latest Signature News & Updates
 * **NEW:** Published [GroupDocs.Signature 26.12.1](https://www.nuget.org/packages/GroupDocs.Signature) for .NET on NuGet: new README for NuGet packages and license fix for Python via .NET. [Release notes](https://releases.groupdocs.com/signature/net/release-notes/2026/groupdocs-signature-for-net-26-12-1-release-notes/). <!-- release-announce:net:26.12.1 -->
+* Published [GroupDocs.Signature for Python via .NET 26.12.0](https://pypi.org/project/groupdocs-signature-net/26.12.0/) on PyPI: engine 26.12.1, which accepts Python via .NET licenses, the .NET 10.0.16 runtime embedded, process events, UTF-8 QR code text, the JapanPost barcode, and no libgdiplus on Linux or macOS. [Release notes](https://releases.groupdocs.com/signature/python-net/release-notes/2026/groupdocs-signature-for-python-via-net-26-12-release-notes/).
 * Published [GroupDocs.Signature 26.12](https://www.nuget.org/packages/GroupDocs.Signature) for .NET on NuGet: .NET Framework 4.8 support, no libgdiplus required on Linux/macOS and UTF-8 encoding for QR code text; also fixed 16 bugs. [Release notes](https://releases.groupdocs.com/signature/net/release-notes/2026/groupdocs-signature-for-net-26-12-release-notes/) | [Blog post](https://blog.groupdocs.com/signature/groupdocs-signature-for-net-26-12/). <!-- release-announce:net:26.12 -->
-* [GroupDocs.Signature for Python via .NET 26.10](https://pypi.org/project/groupdocs-signature-net/) on PyPI: engine 26.9 with the .NET 10 runtime embedded, Python 3.5 - 3.14 on Windows, Linux and macOS (Intel and Apple Silicon), and Python callbacks for previews, loggers, encryption and external signing. [Release notes](https://releases.groupdocs.com/signature/python-net/release-notes/).
 * Published [GroupDocs.Signature 26.9](https://www.nuget.org/packages/GroupDocs.Signature/) for .NET on NuGet: expired and not-yet-valid certificates are rejected by default, external resources are not loaded, and PDF signatures use SHA-256 and are verified cryptographically.
-* Released [GroupDocs.Signature.Mcp 26.9](https://www.nuget.org/packages/GroupDocs.Signature.Mcp): an MCP server that lets AI agents sign and verify documents **locally**. [Get started](https://products.groupdocs.com/signature/mcp/).
+* Released [GroupDocs.Signature.Mcp 26.12.1](https://www.nuget.org/packages/GroupDocs.Signature.Mcp): an MCP server that lets AI agents sign and verify documents **locally**. [Get started](https://products.groupdocs.com/signature/mcp/).
 
 ## Supported Platforms & Repository Groups
 
